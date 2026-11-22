@@ -1,40 +1,26 @@
-# Konstruksi dan Evaluasi Perangkat Lunak
+# Konstruksi dan Evolusi Perangkat Lunak
 
-## Informasi Mata Kuliah
+Kumpulan laporan tugas mata kuliah Konstruksi dan Evolusi Perangkat Lunak (KEPL), Sarjana Terapan Teknologi Rekayasa Perangkat Lunak, Universitas Gadjah Mada.
 
-- **Perguruan Tinggi:** Universitas Gadjah Mada
-- **Program Studi:** Sarjana Terapan Teknologi Rekayasa Perangkat Lunak
-- **Semester:** Gasal 2026/2027
-- **Mata Kuliah:** Konstruksi dan Evaluasi Perangkat Lunak
-- **Kode Mata Kuliah:** -
-- **Bobot:** 2 SKS
+| | |
+|---|---|
+| Kode | SVPL261501 |
+| Bobot | 2 SKS |
+| Semester | Gasal 2026/2027 |
+| Dosen | Galih Malela Damaraji |
+| Mahasiswa | Hafidz Rizqullah Prasetya (PL5A1) |
 
-## Deskripsi
+## Isi
 
-Repositori ini digunakan untuk menyimpan dokumentasi dan hasil kegiatan perkuliahan mata kuliah **Konstruksi dan Evaluasi Perangkat Lunak**.
+| Folder | Topik |
+|---|---|
+| `pertemuan-1` | Git, alur branch, Pull Request, dan CI dasar |
+| `pertemuan-3` | Pipeline build, test, staging, production dengan persetujuan deploy |
+| `pertemuan-4` | API Laravel dan frontend Vue 3 |
+| `pertemuan-5` | Multi-stage build dan GHCR |
+| `pertemuan-6` | Logging dan healthcheck Docker Compose |
+| `pertemuan-7` | Pemantauan dengan Prometheus dan Grafana |
+| `tugas-4` | Dockerfile dan cache build |
+| `uts` | Sistem manajemen aset laboratorium dengan CI/CD dan container |
 
-Mata kuliah ini membahas proses konstruksi perangkat lunak serta evaluasi kualitas perangkat lunak melalui penerapan metode, tools, dan praktik rekayasa perangkat lunak.
-
-## Tujuan Perkuliahan
-
-Perkuliahan ini bertujuan untuk membantu mahasiswa:
-
-- Memahami konsep dan proses konstruksi perangkat lunak.
-- Menerapkan praktik pemrograman dan pengembangan perangkat lunak yang baik.
-- Menggunakan tools yang mendukung proses pengembangan perangkat lunak.
-- Memahami konsep evaluasi dan pengujian perangkat lunak.
-- Menilai kualitas perangkat lunak berdasarkan kriteria yang relevan.
-- Mendokumentasikan proses dan hasil pekerjaan secara sistematis.
-
-## Identitas Mahasiswa
-
-- **Nama:** Hafidz Rizqullah Prasetya
-- **Kelas:** PL5A1
-
-## Dosen Pengampu
-
-Informasi dosen pengampu akan ditambahkan kemudian.
-
-## Periode Perkuliahan
-
-Semester Gasal Tahun Akademik 2026/2027.
+Setiap folder berisi sumber laporan (`.tex`), gambar pendukung di `images/`, dan PDF akhir. Penamaan PDF mengikuti [ATURAN_NAMA_FILE_LAPORAN.md](ATURAN_NAMA_FILE_LAPORAN.md).
