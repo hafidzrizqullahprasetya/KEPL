@@ -21,6 +21,7 @@ Kumpulan laporan tugas mata kuliah Konstruksi dan Evolusi Perangkat Lunak (KEPL)
 | `pertemuan-6` | Logging dan healthcheck Docker Compose |
 | `pertemuan-7` | Pemantauan dengan Prometheus dan Grafana |
 | `tugas-4` | Dockerfile dan cache build |
+| `tugas-8` | Penambahan fitur peminjaman aset UTS dengan alur PRD, ERD, OpenAPI, plan, dan TDD |
 | `uts` | Sistem manajemen aset laboratorium dengan CI/CD dan container |
 
 Setiap folder berisi sumber laporan (`.tex`), gambar pendukung di `images/`, dan PDF akhir. Penamaan PDF mengikuti [ATURAN_NAMA_FILE_LAPORAN.md](ATURAN_NAMA_FILE_LAPORAN.md).

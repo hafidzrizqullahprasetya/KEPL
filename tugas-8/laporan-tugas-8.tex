@@ -1,0 +1,402 @@
+\documentclass[a4paper,oneside,12pt]{report}
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{titling}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{bookmark}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{titlesec}
+\titleformat{\chapter}[block]{\LARGE\bfseries}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+\emergencystretch=3em
+\hfuzz=1.5pt
+
+\setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf
+]
+\onehalfspacing
+\geometry{left=3cm, right=2.5cm, top=2cm, bottom=2.5cm}
+\sloppy
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.94}
+\definecolor{darkblue}{rgb}{0,0,0.6}
+
+\lstdefinestyle{commonstyle}{
+    backgroundcolor=\color{backcolour},
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    basicstyle=\ttfamily\footnotesize,
+    numberstyle=\tiny\color{codegray},
+    columns=flexible,
+    postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+    breakindent=0pt,
+    breakautoindent=false
+}
+\lstdefinestyle{bashstyle}{
+    style=commonstyle,
+    language=bash,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{darkblue},
+    stringstyle=\color{codepurple}
+}
+\lstdefinestyle{yamlstyle}{
+    style=commonstyle,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{darkblue},
+    stringstyle=\color{codepurple}
+}
+\lstdefinestyle{phpstyle}{
+    style=commonstyle,
+    language=PHP,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{darkblue},
+    stringstyle=\color{codepurple}
+}
+
+\newcommand{\customfbox}[1]{%
+  \setlength{\fboxsep}{0pt}%
+  \setlength{\fboxrule}{0.5pt}%
+  \fbox{#1}%
+}
+
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\contentsname}{Daftar Isi}
+\renewcommand{\bibname}{Daftar Pustaka}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\lstlistingname}{Listing}
+\AtBeginDocument{\renewcommand{\thelstlisting}{\arabic{lstlisting}}}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    filecolor=black,
+    urlcolor=blue,
+    pdftitle={Laporan Tugas 8 KEPL (P11b) - 535493 - Hafidz Rizqullah Prasetya}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{20pt}
+\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+
+\renewcommand{\thechapter}{}
+\renewcommand{\chaptername}{}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\setlength{\cftchapindent}{0em}
+\setlength{\cftsecindent}{2em}
+\setlength{\cftsubsecindent}{4em}
+\setlength{\cftchapnumwidth}{0em}
+\setlength{\cftsecnumwidth}{2.8em}
+\setlength{\cftsubsecnumwidth}{3.2em}
+\renewcommand{\cftchappresnum}{}
+\renewcommand{\cftchapaftersnum}{}
+\newcommand{\tocboldsection}[1]{%
+  \protect\renewcommand{\protect\cftchapfont}{\protect\bfseries}%
+  #1%
+  \protect\renewcommand{\protect\cftchapfont}{}%
+}
+
+\begin{document}
+
+\newgeometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\begin{titlepage}
+    \centering
+    \vspace*{0.2cm}
+    {\Large\bfseries LAPORAN PRAKTIKUM KEPL}\\[0.3cm]
+    {\large\bfseries TUGAS 8 (P11b): PENGEMBANGAN FITUR PEMINJAMAN ASET LAB DENGAN ALUR PRD, ERD, OPENAPI, PLAN, DAN TES TERDAHULU}\\[1.2cm]
+
+    \includegraphics[width=0.38\textwidth]{images/UGM.png}\\[1cm]
+
+    {\large\bfseries Disusun oleh:}\\[0.2cm]
+    {\bfseries Hafidz Rizqullah Prasetya}\\[0.1cm]
+    {\bfseries NIM: 24/535493/SV/24243}\\[0.1cm]
+    {\bfseries Kelas: PL5A1}\\[1cm]
+
+    {\large Dosen Pengampu:\\[0.2cm]
+    \bfseries Galih Damaraji, S.Kom., M.Cs.}\\[0.8cm]
+
+    \vfill
+    {\bfseries PROGRAM STUDI SARJANA TERAPAN\\TEKNOLOGI REKAYASA PERANGKAT LUNAK\\DEPARTEMEN TEKNIK ELEKTRO DAN INFORMATIKA\\SEKOLAH VOKASI\\UNIVERSITAS GADJAH MADA\\YOGYAKARTA\\2026}
+\end{titlepage}
+\restoregeometry
+
+\thispagestyle{empty}
+\clearpage
+\stepcounter{page}
+\thispagestyle{empty}
+
+\addcontentsline{toc}{chapter}{Daftar Isi}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{3}
+
+\chapter{Tujuan dan Lingkup Tugas}
+
+\section{Tujuan Tugas}
+Tugas 8 (P11b) menuntut penambahan satu fitur kecil pada aplikasi UTS dengan urutan kerja yang dapat diaudit dari riwayat Git. Target pengerjaannya meliputi:
+\begin{enumerate}
+    \item menyusun \texttt{PRD.md} ringkas (maksimal satu halaman) yang berisi Masalah, Penggunanya siapa, Out of scope, serta minimal tiga \textit{acceptance criteria} yang dapat gagal—termasuk aturan bisnis yang tidak dapat ditebak dari nama tabel;
+    \item merancang \texttt{erd.md} dan migrasi basis data dengan penegakan aturan struktural (\textit{foreign key}, \texttt{NOT NULL}, kolom \textit{nullable}, dan \textit{partial unique index});
+    \item menuliskan kontrak endpoint pada \texttt{openapi.yaml} lengkap dengan kode status sukses dan galat;
+    \item menyusun \texttt{plan.md} berisi 4--6 langkah mandiri yang dipetakan satu langkah menjadi satu commit;
+    \item menulis dan melakukan commit berkas pengujian sebelum kode implementasi masuk, serta membuktikan tes berubah dari merah menjadi hijau tanpa mengubah berkas tes;
+    \item menjalankan fitur lewat \texttt{docker compose} dan membuktikan fitur bekerja dari frontend Vue 3, lalu mendokumentasikan satu usulan AI yang ditolak atau diubah beserta penggantinya.
+\end{enumerate}
+
+\section{Repositori dan Lingkungan Pengujian}
+Fitur dikembangkan pada aplikasi Manajemen Aset Laboratorium TRPL dari UTS di repositori:
+\begin{center}
+    \url{https://github.com/hafidzrizqullahprasetya/uts-p1-535493}
+\end{center}
+Seluruh pekerjaan dilakukan pada cabang fitur \texttt{feat/task-8-asset-loans} yang bercabang dari \texttt{main} (\texttt{897dca9}). Pengujian fitur backend dijalankan dengan PHP 8.5.13 dan PHPUnit 12.5.34 di laptop pengerjaan (Ubuntu/Linux), sedangkan eksekusi end-to-end memakai Docker Compose dengan PostgreSQL 18.6-alpine, backend FrankenPHP/Laravel di port \texttt{8001}, dan frontend Nginx/Vue 3 di port \texttt{8080}.
+
+\clearpage
+
+\chapter{Dasar Teori}
+
+\section{PRD dan Acceptance Criteria yang Terukur}
+\textit{Product Requirements Document} (PRD) membatasi ruang lingkup fitur sebelum kode ditulis \cite{atlassian-prd}. Pencantuman bagian \textit{Out of scope} mencegah fitur melebar selama implementasi, sementara \textit{acceptance criteria} berbentuk pernyataan dapat-gagal (misalnya status HTTP \texttt{422} pada pelanggaran kuota) menjadi rujukan langsung bagi pengujian otomatis.
+
+\section{Penegakan Aturan di Basis Data dan Lapisan Aplikasi}
+Pembagian tanggung jawab antara basis data dan kode aplikasi menjaga konsistensi data. Integritas referensial (\textit{foreign key}), kelengkapan kolom wajib (\texttt{NOT NULL}), dan keunikan bersyarat (\textit{partial unique index}) ditegakkan langsung oleh mesin basis data \cite{postgres-partial-index}. Sebaliknya, aturan bisnis yang bergantung pada nilai baris lain atau ambang harga dievaluasi di lapisan aplikasi dalam transaksi basis data menggunakan penguncian baris (\textit{pessimistic locking}) \cite{laravel-locking}.
+
+\section{Kontrak OpenAPI dan Pengujian Sebelum Implementasi}
+Berkas \texttt{openapi.yaml} mendokumentasikan skema \textit{request}, \textit{response} sukses, dan kode galat secara eksplisit sebelum pengendali API dibangun \cite{openapi-spec}. Dengan alur pengujian sebelum implementasi (\textit{test-first}), kasus uji ditulis dan dijalankan lebih dulu untuk memastikan tes gagal (merah) ketika perilaku fitur belum ada, lalu kode produksi ditambahkan hingga seluruh asersi PHPUnit lulus (hijau) tanpa melonggarkan berkas tes \cite{laravel-testing,phpunit-writing}.
+
+\clearpage
+
+\chapter[\texorpdfstring{\tocboldsection{Hasil dan Pembahasan}}{Hasil dan Pembahasan}]{Hasil dan Pembahasan}
+
+\section{Spesifikasi Fitur: PRD, ERD, OpenAPI, dan Rencana Kerja}
+Fitur yang ditambahkan adalah \textbf{Pencatatan Peminjaman dan Pengembalian Aset Lab} (\texttt{asset\_loans}). Sebelumnya, aplikasi UTS hanya menyediakan pengubahan kolom \texttt{status} aset secara manual tanpa identitas peminjam, keperluan, tenggat, maupun pembatasan kuota.
+
+\subsection{Ringkasan PRD (\texttt{PRD.md})}
+Berkas \texttt{PRD.md} di akar repositori memuat empat bagian sesuai ketentuan:
+\begin{enumerate}
+    \item \textbf{Masalah}: belum adanya catatan peminjam, tujuan pinjam, jatuh tempo, dan riwayat pengembalian ketika aset berstatus \texttt{dipinjam}.
+    \item \textbf{Penggunanya siapa}: admin laboratorium TRPL DTEDI SV UGM yang masuk menggunakan akun terautentikasi Sanctum.
+    \item \textbf{Out of scope}: login mandiri peminjam, persetujuan berjenjang, notifikasi email/WhatsApp, denda keterlambatan, reservasi jadwal jauh hari, dan perubahan kontrak endpoint \texttt{/api/assets} yang sudah ada.
+    \item \textbf{Acceptance criteria} (6 kriteria terukur):
+    \begin{itemize}
+        \item seluruh endpoint \texttt{/api/asset-loans*} tanpa token ditolak \texttt{401}, dan ID yang tidak ditemukan membalas \texttt{404};
+        \item \texttt{POST /api/asset-loans} pada aset berstatus \texttt{tersedia} membalas \texttt{201} serta mengubah status aset menjadi \texttt{dipinjam}, sedangkan status lain ditolak \texttt{422};
+        \item \textbf{aturan bisnis non-obvious 1}: satu \texttt{borrower\_nim} (dibandingkan \textit{case-insensitive} setelah \textit{trim}) maksimal memiliki \textbf{2 peminjaman aktif} sekaligus, sehingga permintaan ke-3 ditolak \texttt{422} pada kolom \texttt{borrower\_nim};
+        \item \textbf{aturan bisnis non-obvious 2}: durasi pinjam maksimal \textbf{3 hari (72 jam)} untuk aset bernilai \texttt{>= Rp 20.000.000} dan \textbf{14 hari} untuk aset lainnya, dan \texttt{due\_at} di masa lalu atau melewati batas ditolak \texttt{422} pada kolom \texttt{due\_at};
+        \item \texttt{POST /api/asset-loans/\{id\}/return} membalas \texttt{200} dan mengembalikan status aset menjadi \texttt{tersedia}, sedangkan pengembalian ulang ditolak \texttt{422};
+        \item log aktivitas memakai struktur (\texttt{siapa}, \texttt{sedang\_mengerjakan}, \texttt{sebab}) tanpa mencatat email, kata sandi, atau token.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Bentuk Data dan Migrasi (\texttt{erd.md})}
+Tabel \texttt{asset\_loans} berelasi ke \texttt{assets} (\texttt{cascadeOnDelete}) dan \texttt{users} melalui \texttt{recorded\_by\_user\_id} (\texttt{restrictOnDelete}). Kolom \texttt{returned\_at} dan \texttt{return\_note} bertipe \textit{nullable}, sementara kolom inti lain bertipe \texttt{NOT NULL}. Di tingkat basis data, migrasi \nolinkurl{2026_11_29_000001_create_asset_loans_table.php} menegakkan keunikan satu pinjaman aktif per aset lewat \textit{partial unique index}:
+\begin{lstlisting}[style=phpstyle,caption={Partial unique index pada migrasi asset\_loans.},label={lst:partial-idx}]
+DB::statement('CREATE UNIQUE INDEX asset_loans_active_asset_unique ON asset_loans (asset_id) WHERE returned_at IS NULL');
+\end{lstlisting}
+Indeks komposit \texttt{(borrower\_nim, returned\_at)} juga dibuat untuk mempercepat hitungan kuota aktif per NIM.
+
+\subsection{Kontrak API (\texttt{openapi.yaml})}
+Berkas \texttt{openapi.yaml} (OpenAPI 3.0.3) mendefinisikan empat operasi di bawah otentikasi Bearer Sanctum:
+\begin{itemize}
+    \item \texttt{GET /api/asset-loans} (query opsional \texttt{status=active|returned}): \texttt{200}, \texttt{401};
+    \item \texttt{POST /api/asset-loans}: \texttt{201}, \texttt{401}, \texttt{422};
+    \item \texttt{GET /api/asset-loans/\{id\}}: \texttt{200}, \texttt{401}, \texttt{404};
+    \item \texttt{POST /api/asset-loans/\{id\}/return}: \texttt{200}, \texttt{401}, \texttt{404}, \texttt{422}.
+\end{itemize}
+
+\subsection{Rencana Kerja (\texttt{plan.md}) dan Kesesuaian Commit}
+Berkas \texttt{plan.md} memecah implementasi menjadi 5 langkah yang masing-masing berpadanan 1-ke-1 dengan 5 commit pada cabang \texttt{feat/task-8-asset-loans} (Tabel \ref{tab:plan-commits}).
+
+\begin{table}[H]
+\centering
+\caption{Pemetaan langkah di \texttt{plan.md} terhadap riwayat commit Git.}
+\label{tab:plan-commits}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|l|>{\raggedright\arraybackslash}p{8.0cm}|}
+\hline
+\rowcolor[gray]{0.92}
+\multicolumn{1}{|c|}{\textbf{Langkah}} & \multicolumn{1}{c|}{\textbf{Commit SHA}} & \multicolumn{1}{c|}{\textbf{Pesan Commit dan Berkas}} \\
+\hline
+1 & \texttt{84e4783} & \texttt{docs: tambah spesifikasi PRD, ERD, OpenAPI, dan rencana fitur peminjaman aset} (\texttt{PRD.md}, \texttt{erd.md}, \texttt{openapi.yaml}, \texttt{plan.md}) \\
+\hline
+2 & \texttt{bce34f3} & \texttt{feat: tambah skema tabel asset\_loans, model relasi, dan seeder peminjaman} (migrasi, \texttt{AssetLoan}, relasi \texttt{Asset}/\texttt{User}, factory, seeder) \\
+\hline
+3 & \texttt{2932039} & \texttt{test: tambah feature test peminjaman aset sebelum implementasi (red)} (\texttt{AssetLoanApiTest.php}) \\
+\hline
+4 & \texttt{5d7d374} & \texttt{feat: implementasi endpoint dan aturan bisnis peminjaman aset (green)} (\texttt{StoreAssetLoanRequest}, \texttt{ReturnAssetLoanRequest}, \texttt{AssetLoanController}, \texttt{routes/api.php}) \\
+\hline
+5 & \texttt{d64514a} & \texttt{feat: tambah antarmuka peminjaman dan pengembalian aset di Vue 3} (\texttt{frontend/src/App.vue}) \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Bukti Urutan Commit dan Pengujian Merah ke Hijau}
+Gambar \ref{fig:git-log} memperlihatkan riwayat commit pada cabang \texttt{feat/task-8-asset-loans} beserta hasil \texttt{git diff 2932039..HEAD --stat -- backend/tests/Feature/AssetLoanApiTest.php} yang menunjukkan 0 perubahan pada berkas tes setelah Commit 3.
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.98\linewidth,keepaspectratio]{images/ss-03-git-log.png}}
+    \caption{Riwayat 5 commit sesuai \texttt{plan.md} dan bukti berkas tes tidak diubah setelah commit \texttt{2932039}.}
+    \label{fig:git-log}
+\end{figure}
+
+Saat pengujian dijalankan pada Commit 3 (\texttt{2932039}) sebelum \texttt{AssetLoanController} dan rute \texttt{/api/asset-loans*} ada, 17 tes lama lulus sedangkan seluruh 11 skenario baru pada \texttt{AssetLoanApiTest} gagal (merah) dengan HTTP \texttt{404} (Gambar \ref{fig:test-red}). Setelah Commit 4 (\texttt{5d7d374}) masuk tanpa menyentuh berkas tes, seluruh 28 tes dengan 164 asersi lulus hijau (Gambar \ref{fig:test-green}).
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.92\linewidth,keepaspectratio]{images/ss-01-test-red.png}}
+    \caption{Output tes merah pada commit \texttt{2932039}: 11 skenario baru gagal sebelum kode implementasi dibuat.}
+    \label{fig:test-red}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.92\linewidth,keepaspectratio]{images/ss-02-test-green.png}}
+    \caption{Output tes hijau setelah commit \texttt{5d7d374}: 28 tes (164 asersi) lulus tanpa mengubah berkas tes.}
+    \label{fig:test-green}
+\end{figure}
+
+\section{Verifikasi Fitur Berjalan lewat Docker Compose dan Frontend}
+Seluruh layanan Docker Compose dijalankan dengan \texttt{docker compose up -d --build}. Ketujuh container (PostgreSQL 18.6, backend FrankenPHP pada port \texttt{8001}, frontend Nginx pada port \texttt{8080}, Prometheus, Grafana, cAdvisor, dan node-exporter) berjalan aktif serta \texttt{GET http://localhost:8001/health} membalas \texttt{healthy} (Gambar \ref{fig:compose-ps}).
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.98\linewidth,keepaspectratio]{images/ss-04-compose-ps.png}}
+    \caption{Status seluruh layanan Docker Compose aktif dan balasan endpoint \texttt{/health}.}
+    \label{fig:compose-ps}
+\end{figure}
+
+Setelah masuk di \texttt{http://localhost:8080} sebagai \texttt{admin@ugm.ac.id}, halaman utama menampilkan tabel \textit{Inventaris aset} dengan tombol \textit{Pinjam} pada aset berstatus \textit{Tersedia} dan \textit{Kembalikan} pada \texttt{AST-LAB-002}, diikuti bagian \textit{Catatan peminjaman} di bawahnya (Gambar \ref{fig:fe-awal}).
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.96\linewidth,keepaspectratio]{images/ss-05-frontend-awal.png}}
+    \caption{Tampilan awal dashboard inventaris dan catatan peminjaman di peramban.}
+    \label{fig:fe-awal}
+\end{figure}
+
+Untuk menguji aturan bisnis durasi aset bernilai tinggi di antarmuka, tombol \textit{Pinjam} pada \texttt{AST-LAB-001} (Rp 24.500.000, di atas ambang Rp 20.000.000) ditekan dan rencana pengembalian diisi 5 hari ke depan. Backend menolak permintaan dengan HTTP \texttt{422} dan pesan galat tampil di bawah kolom tanggal pengembalian (Gambar \ref{fig:fe-422}).
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.96\linewidth,keepaspectratio]{images/ss-06-modal-pinjam-422.png}}
+    \caption{Penolakan server \texttt{422} pada modal peminjaman saat durasi melebihi 3 hari untuk aset bernilai tinggi.}
+    \label{fig:fe-422}
+\end{figure}
+
+Setelah rencana pengembalian diubah menjadi 2 hari ke depan, peminjaman tersimpan: status \texttt{AST-LAB-001} berubah menjadi \textit{Dipinjam} dan baris aktif baru untuk peminjam Budi Santoso muncul di tabel \textit{Catatan peminjaman} (Gambar \ref{fig:fe-pinjam}). Selanjutnya tombol \textit{Kembalikan} ditekan dengan catatan kondisi alat, sehingga status \texttt{AST-LAB-001} kembali ke \textit{Tersedia} dan status pinjaman menjadi \textit{Dikembalikan} (Gambar \ref{fig:fe-kembali}).
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.96\linewidth,keepaspectratio]{images/ss-07-pinjam-berhasil.png}}
+    \caption{Status \texttt{AST-LAB-001} berubah menjadi \textit{Dipinjam} dan masuk ke daftar peminjaman aktif.}
+    \label{fig:fe-pinjam}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.96\linewidth,keepaspectratio]{images/ss-08-kembalikan-berhasil.png}}
+    \caption{Pengembalian \texttt{AST-LAB-001} mengembalikan status aset menjadi \textit{Tersedia} dan mencatat waktu serta kondisi kembali.}
+    \label{fig:fe-kembali}
+\end{figure}
+
+\section{Usulan AI yang Ditolak dan Penggantinya}
+Selama pengerjaan, terdapat dua bagian dari rancangan awal AI yang ditolak dan diganti agar tidak menimbulkan cacat logika dan tampilan:
+\begin{enumerate}
+    \item \textbf{Usulan yang ditolak (validasi bisnis di \texttt{FormRequest::withValidator})}: AI awalnya mengusulkan penempatan validasi status aset (\texttt{tersedia}), kuota maksimal 2 pinjaman aktif per NIM, dan batas durasi pinjam di dalam \texttt{StoreAssetLoanRequest::withValidator()} sebelum permintaan masuk ke controller.
+    \item \textbf{Alasan penolakan}: validasi di dalam \texttt{FormRequest} berjalan di luar transaksi basis data dan tanpa penguncian baris. Apabila dua permintaan datang bersamaan untuk aset yang sama atau untuk NIM yang sudah memiliki 1 pinjaman aktif, keduanya sama-sama lolos dari \texttt{withValidator()} sebelum baris baru sempat ditulis (\textit{race condition}). Selain itu, peletakan ulang selector CSS \texttt{.asset-table} untuk \texttt{.loan-table} di \texttt{App.vue} sempat diusulkan, tetapi ditolak karena aturan responsif \texttt{.asset-table td:nth-child(3) \{ display: none; \}} pada layar sempit justru akan menyembunyikan kolom \textit{Keperluan} pada tabel peminjaman.
+    \item \textbf{Pengganti yang dipakai}: \texttt{StoreAssetLoanRequest} dan \texttt{ReturnAssetLoanRequest} dibatasi hanya untuk validasi format masukan, sedangkan seluruh aturan bisnis dijalankan di dalam \texttt{DB::transaction()} pada \texttt{AssetLoanController} dengan \texttt{lockForUpdate()} pada baris \texttt{Asset} dan \texttt{AssetLoan}, diperkuat indeks \texttt{asset\_loans\_active\_asset\_unique} di basis data. Pada frontend, selector tabel aset dibatasi menjadi \texttt{.asset-table:not(.loan-table)} dan \texttt{.loan-table} diberi aturan tata letak responsif sendiri.
+\end{enumerate}
+
+\clearpage
+
+\chapter{Kendala dan Solusi}\label{chap:kendala}
+\begin{enumerate}
+    \item \textbf{Konflik port Grafana pada Docker Compose lokal}: port host bawaan \texttt{3000} sudah dipakai kontainer \texttt{pmld-frontend} di mesin pengerjaan. Solusinya adalah mengatur \texttt{GRAFANA\_PORT=3001} pada berkas \texttt{.env} lokal (yang diabaikan Git) tanpa mengubah konfigurasi baku repositori.
+    \item \textbf{Kompatibilitas indeks unik aktif antara PostgreSQL dan SQLite}: fitur ini diuji menggunakan SQLite di PHPUnit dan PostgreSQL 18.6 di Docker Compose. Penggunaan sintaks SQL standar \texttt{CREATE UNIQUE INDEX ... WHERE returned\_at IS NULL} dipilih karena didukung identik oleh keduanya tanpa cabang kode kondisional di migrasi.
+    \item \textbf{Pengecekan ulang tes merah pada worktree ter-symlink}: saat memverifikasi ulang commit \texttt{2932039} di worktree sementara, symlink folder \texttt{vendor/} sempat membuat Laravel memuat kode rute dari direktori target symlink. Penggunaan \textit{hardlink} (\texttt{cp -al}) memastikan jalur akar Laravel terisolasi ke snapshot commit \texttt{2932039} sehingga seluruh 11 tes baru terbukti gagal merah.
+\end{enumerate}
+
+\clearpage
+
+\chapter{Kesimpulan}
+\begin{enumerate}
+    \item Fitur pencatatan peminjaman dan pengembalian aset lab selesai ditambahkan pada cabang \texttt{feat/task-8-asset-loans} dengan urutan commit yang cocok 1-ke-1 terhadap \texttt{plan.md}: spesifikasi (\texttt{84e4783}), skema DB dan model (\texttt{bce34f3}), tes merah (\texttt{2932039}), implementasi backend hijau (\texttt{5d7d374}), serta antarmuka Vue 3 (\texttt{d64514a}).
+    \item Penulisan berkas tes dilakukan sebelum kode backend masuk, menghasilkan 11 kegagalan yang diharapkan pada commit \texttt{2932039}, lalu lulus penuh (28 tes, 164 asersi) pada commit \texttt{5d7d374} dengan \texttt{git diff} pada berkas tes tetap kosong.
+    \item Seluruh layanan Docker Compose berjalan sehat dan alur peminjaman, penolakan aturan bisnis \texttt{422} (durasi dan kuota NIM), serta pengembalian aset terbukti bekerja langsung dari frontend Vue 3 di \texttt{http://localhost:8080}.
+    \item Usulan validasi bisnis di \texttt{FormRequest} ditolak demi mencegah \textit{race condition} dan diganti dengan transaksi \texttt{DB::transaction()} + \texttt{lockForUpdate()} serta \textit{partial unique index} di basis data.
+\end{enumerate}
+
+\clearpage
+
+\addcontentsline{toc}{chapter}{Daftar Pustaka}
+\begin{thebibliography}{99}
+\bibitem{atlassian-prd}
+Atlassian, ``Product Requirements Document (PRD) Guide,'' Atlassian Agile Coach, 2026. [Daring]. Tersedia: \url{https://www.atlassian.com/agile/product-management/requirements}. [Diakses: 29-Nov-2026].
+
+\bibitem{postgres-partial-index}
+PostgreSQL Global Development Group, ``Partial Indexes,'' PostgreSQL 18 Documentation, 2026. [Daring]. Tersedia: \url{https://www.postgresql.org/docs/current/indexes-partial.html}. [Diakses: 29-Nov-2026].
+
+\bibitem{laravel-locking}
+Laravel LLC, ``Database: Query Builder — Pessimistic Locking,'' Laravel 13 Documentation, 2026. [Daring]. Tersedia: \url{https://laravel.com/framework/docs/13.x/queries#pessimistic-locking}. [Diakses: 29-Nov-2026].
+
+\bibitem{openapi-spec}
+OpenAPI Initiative, ``OpenAPI Specification v3.0.3,'' 2026. [Daring]. Tersedia: \url{https://spec.openapis.org/oas/v3.0.3}. [Diakses: 29-Nov-2026].
+
+\bibitem{laravel-testing}
+Laravel LLC, ``Testing: HTTP Tests,'' Laravel 13 Documentation, 2026. [Daring]. Tersedia: \url{https://laravel.com/framework/docs/13.x/testing}. [Diakses: 29-Nov-2026].
+
+\bibitem{phpunit-writing}
+PHPUnit Contributors, ``Writing Tests for PHPUnit,'' PHPUnit 12.5 Manual, 2026. [Daring]. Tersedia: \url{https://docs.phpunit.de/en/12.5/writing-tests-for-phpunit.html}. [Diakses: 29-Nov-2026].
+\end{thebibliography}
+
+\end{document}
