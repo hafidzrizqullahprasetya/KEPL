@@ -1,0 +1,492 @@
+\documentclass[a4paper,oneside,12pt]{report}
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{titling}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{bookmark}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{titlesec}
+\titleformat{\chapter}[block]{\LARGE\bfseries}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+\emergencystretch=3em
+\hfuzz=1.5pt
+
+\setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf
+]
+\onehalfspacing
+\geometry{left=3cm, right=2.5cm, top=2cm, bottom=2.5cm}
+\sloppy
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.94}
+\definecolor{darkblue}{rgb}{0,0,0.6}
+
+\lstdefinestyle{commonstyle}{
+    backgroundcolor=\color{backcolour},
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    basicstyle=\ttfamily\footnotesize,
+    numberstyle=\tiny\color{codegray},
+    columns=flexible,
+    postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+    breakindent=0pt,
+    breakautoindent=false
+}
+\lstdefinestyle{bashstyle}{
+    style=commonstyle,
+    language=bash,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{darkblue},
+    stringstyle=\color{codepurple}
+}
+\lstdefinestyle{nginxstyle}{
+    style=commonstyle,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{darkblue},
+    stringstyle=\color{codepurple}
+}
+
+\newcommand{\customfbox}[1]{%
+  \setlength{\fboxsep}{0pt}%
+  \setlength{\fboxrule}{0.5pt}%
+  \fbox{#1}%
+}
+
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\contentsname}{Daftar Isi}
+\renewcommand{\bibname}{Daftar Pustaka}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\lstlistingname}{Listing}
+\AtBeginDocument{\renewcommand{\thelstlisting}{\arabic{lstlisting}}}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    filecolor=black,
+    urlcolor=blue,
+    pdftitle={Laporan Tugas 10 KEPL - 535493 - Hafidz Rizqullah Prasetya}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{20pt}
+\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+
+\renewcommand{\thechapter}{}
+\renewcommand{\chaptername}{}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\setlength{\cftchapindent}{0em}
+\setlength{\cftsecindent}{2em}
+\setlength{\cftsubsecindent}{4em}
+\setlength{\cftchapnumwidth}{0em}
+\setlength{\cftsecnumwidth}{2.8em}
+\setlength{\cftsubsecnumwidth}{3.2em}
+\renewcommand{\cftchappresnum}{}
+\renewcommand{\cftchapaftersnum}{}
+\newcommand{\tocboldsection}[1]{%
+  \protect\renewcommand{\protect\cftchapfont}{\protect\bfseries}%
+  #1%
+  \protect\renewcommand{\protect\cftchapfont}{}%
+}
+
+\begin{document}
+
+\newgeometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\begin{titlepage}
+    \centering
+    \vspace*{0.2cm}
+    {\Large\bfseries LAPORAN PRAKTIKUM KEPL}\\[0.3cm]
+    {\large\bfseries TUGAS 10: PENGUJIAN KEAMANAN APLIKASI WEB DARI LUAR DENGAN OWASP ZAP BASELINE SCAN}\\[1.2cm]
+
+    \includegraphics[width=0.38\textwidth]{images/UGM.png}\\[1cm]
+
+    {\large\bfseries Disusun oleh:}\\[0.2cm]
+    {\bfseries Hafidz Rizqullah Prasetya}\\[0.1cm]
+    {\bfseries NIM: 24/535493/SV/24243}\\[0.1cm]
+    {\bfseries Kelas: PL5A1}\\[1cm]
+
+    {\large Dosen Pengampu:\\[0.2cm]
+    \bfseries Galih Damaraji, S.Kom., M.Cs.}\\[0.8cm]
+
+    \vfill
+    {\bfseries PROGRAM STUDI SARJANA TERAPAN\\TEKNOLOGI REKAYASA PERANGKAT LUNAK\\DEPARTEMEN TEKNIK ELEKTRO DAN INFORMATIKA\\SEKOLAH VOKASI\\UNIVERSITAS GADJAH MADA\\YOGYAKARTA\\2026}
+\end{titlepage}
+\restoregeometry
+
+\thispagestyle{empty}
+\clearpage
+\stepcounter{page}
+\thispagestyle{empty}
+
+\addcontentsline{toc}{chapter}{Daftar Isi}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{3}
+
+\chapter{Tujuan dan Lingkup Pengujian}
+
+\section{Tujuan Tugas}
+Kalau di Tugas 9 pemeriksaan dilakukan dari dalam repositori dan image container, pada Tugas 10 aplikasi UTS yang sedang berjalan diuji dari sisi luar memakai OWASP ZAP Baseline Scan, seperti yang dilihat penyerang lewat browser. Target pengerjaannya meliputi:
+\begin{enumerate}
+    \item menjalankan aplikasi UTS (Laravel 13 + Vue 3) dengan Docker Compose di mesin sendiri dan memastikan frontend serta API bisa diakses;
+    \item menjalankan ZAP Baseline Scan pertama lewat container \texttt{ghcr.io/zaproxy/zaproxy:stable} terhadap port frontend dan menyimpan hasilnya sebagai \texttt{zap-sebelum.html};
+    \item mengelompokkan seluruh alert menurut tingkat risikonya (High, Medium, Low, Informational), lalu menjelaskan minimal tiga temuan dalam konteks aplikasi sendiri;
+    \item memperbaiki minimal dua temuan di konfigurasi atau Dockerfile dan melakukan commit ke repositori;
+    \item membangun ulang container, melakukan scan ulang ke \texttt{zap-sesudah.html}, lalu membandingkan hasilnya serta mencatat alasan untuk temuan yang sengaja dibiarkan.
+\end{enumerate}
+
+\section{Repositori dan Lingkungan Pengujian}
+Aplikasi yang diuji adalah Sistem Inventaris Aset Laboratorium TRPL dari repositori UTS:
+\begin{center}
+    \url{https://github.com/hafidzrizqullahprasetya/uts-p1-535493}
+\end{center}
+Perbaikan dikerjakan pada branch \texttt{feat/task-10-zap-hardening} yang dibuat dari \texttt{dev} (\texttt{fc2bb37}, posisi setelah fitur peminjaman aset Tugas 8 masuk) dan diajukan lewat Pull Request \texttt{\#19}. Pengujian dijalankan di laptop macOS Apple Silicon (\texttt{arm64}) memakai Docker Desktop 4.103 (Docker Engine 29.10.2, Docker Compose v5.8.1) dan OWASP ZAP \texttt{2.17.1}. Frontend Vue 3 dilayani Nginx pada port \texttt{8080} dan meneruskan path \texttt{/api/*} ke backend FrankenPHP/Laravel di port \texttt{8001} (di dalam jaringan Compose: \texttt{http://backend:8000}).
+
+\clearpage
+
+\chapter{Dasar Teori}
+
+\section{OWASP ZAP Baseline Scan}
+ZAP Baseline Scan adalah skrip pemindaian pasif (\texttt{zap-baseline.py}) yang dijalankan lewat image Docker resmi OWASP ZAP \cite{zap-baseline}. Cara kerjanya sederhana: ZAP menelusuri tautan di target dengan \textit{spider} (bawaannya maksimal satu menit), lalu memeriksa seluruh header dan isi respons HTTP memakai aturan pasif tanpa mengirimkan payload serangan aktif. Karena itu, pemindaian ini aman dijalankan ke aplikasi lokal dan cocok untuk menangkap kesalahan konfigurasi server, kebocoran versi, serta header keamanan yang belum dipasang.
+
+\section{Header Keamanan HTTP di Reverse Proxy}
+Pada arsitektur SPA Vue 3 di balik Nginx, seluruh respons HTML, aset statis, dan proxy API melewati satu gerbang yang sama. Header keamanan yang dipasang di konfigurasi Nginx akan langsung mengatur perilaku browser saat membuka aplikasi \cite{owasp-headers}:
+\begin{itemize}
+    \item \texttt{Content-Security-Policy} (CSP) menentukan asal skrip, stylesheet, font, dan tujuan permintaan XHR/Fetch yang diizinkan browser, sehingga jika ada celah XSS, skrip dari luar atau skrip inline tidak bisa langsung jalan \cite{mdn-csp}.
+    \item \texttt{X-Frame-Options} bersama direktif \texttt{frame-ancestors} pada CSP melarang halaman dimuat di dalam \texttt{<iframe>} milik domain lain untuk mencegah \textit{clickjacking}.
+    \item \texttt{X-Content-Type-Options: nosniff} mencegah browser menebak tipe konten di luar header \texttt{Content-Type} yang dikirim server.
+    \item \texttt{Permissions-Policy} mematikan akses API browser yang tidak dipakai aplikasi (kamera, mikrofon, lokasi, USB, pembayaran).
+    \item Header isolasi lintas-origin (\texttt{COOP}, \texttt{CORP}, \texttt{COEP}) memisahkan konteks dokumen dari origin lain untuk mengurangi risiko serangan \textit{side-channel} seperti Spectre \cite{mdn-coep}.
+    \item Direktif \texttt{server\_tokens off} di Nginx menghilangkan nomor versi dari header \texttt{Server} dan halaman galat bawaan \cite{nginx-tokens}.
+\end{itemize}
+
+\clearpage
+
+\chapter[\texorpdfstring{\tocboldsection{Hasil dan Pembahasan}}{Hasil dan Pembahasan}]{Hasil dan Pembahasan}
+
+\section{Menjalankan Aplikasi dan Scan Awal (Sebelum Perbaikan)}
+Layanan aplikasi dijalankan memakai Docker Compose (\texttt{db}, \texttt{backend}, \texttt{frontend}). Gambar \ref{fig:compose-ps} memperlihatkan container berstatus \texttt{Up}/\texttt{healthy} beserta balasan JSON \texttt{healthy} dari \texttt{http://localhost:8001/health}. Halaman masuk \textit{Aset Lab TRPL} juga terbuka normal di Chrome pada \texttt{http://localhost:8080} (Gambar \ref{fig:app-browser}).
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.96\linewidth,keepaspectratio]{images/ss-00-compose-ps.png}}
+    \caption{Status layanan Docker Compose yang berjalan dan balasan endpoint \texttt{/health} di terminal macOS.}
+    \label{fig:compose-ps}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.90\linewidth,keepaspectratio]{images/ss-01-app-browser.png}}
+    \caption{Tampilan halaman login \textit{Aset Lab TRPL} pada \texttt{http://localhost:8080}.}
+    \label{fig:app-browser}
+\end{figure}
+
+Scan pertama dijalankan memakai perintah pada Listing \ref{lst:zap-before}. Alamat target diarahkan ke \texttt{http://host.docker.internal:8080} karena dari dalam container ZAP, \texttt{localhost} merujuk ke container ZAP itu sendiri.
+
+\begin{lstlisting}[style=bashstyle,caption={Perintah ZAP Baseline Scan sebelum perbaikan.},label={lst:zap-before}]
+docker run --rm -v "$(pwd)":/zap/wrk/:rw -t \
+  ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
+  -t http://host.docker.internal:8080 -r zap-sebelum.html -I
+\end{lstlisting}
+
+Scan berjalan selama 1 menit 3 detik dan menemukan 6 URL (\texttt{/}, \texttt{/assets/index-*.js}, \texttt{/assets/index-*.css}, \texttt{/robots.txt}, \texttt{/sitemap.xml}, dan root). Di terminal tercatat \texttt{PASS: 58} dan \texttt{WARN-NEW: 10} aturan. Pada berkas \texttt{zap-sebelum.html}, sepuluh aturan itu terurai menjadi \textbf{12 baris alert} (1 High, 3 Medium, 6 Low, dan 2 Informational) karena aturan \texttt{[90004]} memecah header COEP, COOP, dan CORP menjadi tiga entri terpisah. Bukti terminal dan ringkasan laporan HTML terlihat pada Gambar \ref{fig:term-before} dan Gambar \ref{fig:sum-before}.
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.96\linewidth,keepaspectratio]{images/ss-02-terminal-zap-sebelum.png}}
+    \caption{Output terminal saat scan pertama (\texttt{zap-sebelum.html}): 10 peringatan dan 58 aturan lulus.}
+    \label{fig:term-before}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.94\linewidth,keepaspectratio]{images/ss-03-zap-sebelum-summary.png}}
+    \caption{Halaman \textit{Summary of Alerts} pada \texttt{zap-sebelum.html} (High: 1, Medium: 3, Low: 6, Informational: 2).}
+    \label{fig:sum-before}
+\end{figure}
+
+\section{Pengelompokan dan Analisis Temuan}
+
+\subsection{Pengelompokan Alert Menurut Risiko}
+Hasil \texttt{zap-sebelum.html} terbagi ke empat kelompok risiko berikut:
+\begin{itemize}
+    \item \textbf{High (1):} \textit{nginx Version with Known Vulnerabilities} (1 instansi pada \texttt{/assets/index-C\_ql7BLg.css}, mendeteksi \texttt{nginx/1.27.5} dengan 32 CVE: 4 High, 22 Medium, 6 Low).
+    \item \textbf{Medium (3):} \textit{Content Security Policy (CSP) Header Not Set} (3 instansi), \textit{Missing Anti-clickjacking Header} (3 instansi), dan \textit{Sub Resource Integrity Attribute Missing} (3 instansi).
+    \item \textbf{Low (6):} \textit{Cross-Origin-Embedder-Policy Header Missing or Invalid} (3), \textit{Cross-Origin-Opener-Policy Header Missing or Invalid} (3), \textit{Cross-Origin-Resource-Policy Header Missing or Invalid} (4), \textit{Permissions Policy Header Not Set} (4), \textit{Server Leaks Version Information via ``Server'' HTTP Response Header Field} (5), dan \textit{X-Content-Type-Options Header Missing} (5).
+    \item \textbf{Informational (2):} \textit{Modern Web Application} (3 instansi) dan \textit{Storable and Cacheable Content} (5 instansi).
+\end{itemize}
+
+\subsection{Analisis Lima Temuan pada Aplikasi Aset Lab TRPL}
+
+\subsubsection*{1. nginx Version with Known Vulnerabilities (High) dan Server Leaks Version Information (Low)}
+Kedua alert ini berasal dari sumber yang sama. Berkas \texttt{frontend/Dockerfile} masih memakai \texttt{nginx:1.27-alpine} (di dalamnya terpasang \texttt{nginx/1.27.5}), dan \texttt{frontend/nginx.conf} belum mematikan \texttt{server\_tokens}. Akibatnya setiap respons HTTP membawa header \texttt{Server: nginx/1.27.5}. Di basis data ZAP, versi tersebut tercatat punya 32 kerentanan publik, termasuk empat berkategori High (\texttt{CVE-2026-113425}, \texttt{CVE-2026-118899}, \texttt{CVE-2026-123007}, dan \texttt{CVE-2026-42533}). Saat dicek terpisah dengan \texttt{curl -I http://localhost:8080/api/assets}, respons API juga membocorkan \texttt{X-Powered-By: PHP/8.5.12} dari container backend.
+
+Di aplikasi \textit{Aset Lab TRPL}, Nginx berdiri sebagai satu-satunya pintu masuk ke frontend Vue maupun proxy \texttt{/api/*}. Penyerang cukup menjalankan satu permintaan \texttt{HEAD} ke port \texttt{8080} untuk mengetahui versi persis Nginx yang berjalan, lalu langsung mencari eksploitasi yang cocok untuk versi itu tanpa menebak-nebak—baik untuk mengganggu ketersediaan layanan inventaris lab maupun mengeksploitasi celah parsing HTTP di depan backend Laravel. Temuan ini paling mendesak untuk diperbaiki. Menyembunyikan versi saja tidak menambal CVE-nya, jadi perbaikannya harus dua langkah: memperbarui base image ke versi Nginx terbaru yang didukung sekaligus mematikan \texttt{server\_tokens} dan menyembunyikan \texttt{X-Powered-By}.
+
+\subsubsection*{2. Content Security Policy (CSP) Header Not Set (Medium)}
+Alert ini muncul karena respons HTML dari Nginx tidak mengirim header \texttt{Content-Security-Policy}. Tanpa CSP, browser mengizinkan eksekusi skrip inline serta pemuatan skrip atau pengiriman data ke origin eksternal mana saja.
+
+Pada aplikasi ini, cara kerja autentikasinya bisa dilihat langsung di \texttt{frontend/src/App.vue} dan \texttt{frontend/src/api.js}: token Sanctum milik admin lab disimpan di \texttt{localStorage} dengan kunci \texttt{auth\_token} lalu dikirim di header \texttt{Authorization: Bearer}. Kalau suatu saat muncul celah XSS—misalnya lewat kolom nama aset, lokasi ruang, nama peminjam, atau catatan pengembalian—skrip yang tersisip bisa membaca \texttt{localStorage.getItem('auth\_token')} dan mengirim token itu keluar ke server penyerang. Dengan token tersebut, penyerang bisa mengambil alih penuh endpoint \texttt{/api/assets} dan \texttt{/api/asset-loans}. Karena itu, CSP penting dipasang sejak awal supaya browser hanya mengizinkan skrip dan koneksi ke \texttt{'self'} serta font hanya dari domain resmi Google Fonts.
+
+\subsubsection*{3. Missing Anti-clickjacking Header (Medium)}
+Server belum mengirim header \texttt{X-Frame-Options} maupun direktif CSP \texttt{frame-ancestors}. Artinya, halaman \texttt{http://localhost:8080} bisa disematkan di dalam \texttt{<iframe>} pada halaman web milik pihak lain.
+
+Jika admin lab sedang membuka sesi login di browser yang sama lalu mengklik tautan ke situs jebakan, penyerang bisa meletakkan \texttt{<iframe>} transparan berisi dashboard \textit{Aset Lab TRPL} tepat di atas tombol palsu. Klik dari admin bisa tanpa sengaja menekan tombol hapus aset atau mencatat pengembalian barang lab di belakang layar. Mengingat aplikasi inventaris lab ini tidak pernah perlu di-embed di situs lain, risiko memperbaikinya nol: cukup tambahkan \texttt{X-Frame-Options: DENY} dan \texttt{frame-ancestors 'none'} di Nginx.
+
+\subsubsection*{4. X-Content-Type-Options Header Missing (Low)}
+Tanpa header \texttt{X-Content-Type-Options: nosniff}, browser masih diperbolehkan melakukan \textit{MIME sniffing}, yaitu menebak tipe berkas dari isi respons alih-alih mematuhi header \texttt{Content-Type}.
+
+Untuk saat ini seluruh aset statis frontend hanya berupa hasil build Vite dan respons API berupa JSON. Namun bila ke depan aplikasi ditambah fitur unggah foto aset atau laporan ekspor, isi berkas yang tampak seperti HTML/JS berisiko ditafsirkan sebagai skrip oleh browser. Karena cukup satu baris di konfigurasi Nginx dan tidak mengganggu fungsi aplikasi, header ini layak langsung ditambahkan.
+
+\subsubsection*{5. Permissions Policy dan Header Isolasi Lintas-Origin (COOP, CORP, COEP) (Low)}
+Alert \textit{Permissions Policy Header Not Set} menandakan browser tidak dibatasi soal akses perangkat seperti kamera, mikrofon, lokasi, atau USB. Sementara tiga alert \texttt{Cross-Origin-*-Policy} (\texttt{[90004]}) menandakan halaman belum mengaktifkan isolasi proses lintas-origin untuk mengurangi risiko serangan \textit{side-channel} (Spectre).
+
+Di aplikasi \textit{Aset Lab TRPL}, fitur kamera, mikrofon, geolokasi, pembayaran, dan USB sama sekali tidak dipakai, sehingga semuanya aman dimatikan lewat \texttt{Permissions-Policy}. Untuk isolasi lintas-origin, \texttt{COOP: same-origin}, \texttt{CORP: same-origin}, dan \texttt{COEP: credentialless} bisa dipasang di Nginx tanpa memblokir pemuatan font dari Google Fonts \cite{mdn-coep}. Prioritasnya memang di bawah CVE Nginx dan CSP, tetapi pemasangannya cepat dan langsung membersihkan seluruh alert kategori Low.
+
+\section{Perbaikan dan Tautan Commit}
+Perubahan dibagi menjadi dua commit di branch \texttt{feat/task-10-zap-hardening} (Pull Request \texttt{\#19} ke \texttt{dev}) supaya pembaruan image dan perubahan konfigurasi Nginx terpisah rapi (Tabel \ref{tab:commits}).
+
+\begin{table}[H]
+\centering
+\caption{Perbaikan yang dilakukan beserta tautan commit pada repositori \texttt{uts-p1-535493}.}
+\label{tab:commits}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{6.9cm}|}
+\hline
+\rowcolor[gray]{0.92}
+\multicolumn{1}{|c|}{\textbf{Commit}} & \multicolumn{1}{c|}{\textbf{Berkas}} & \multicolumn{1}{c|}{\textbf{Perubahan dan Tautan Commit}} \\
+\hline
+\texttt{e156639} & \texttt{frontend/Dockerfile} & Mengubah base image dari \texttt{nginx:1.27-alpine} (\texttt{1.27.5}) ke \texttt{nginx:1.30-alpine} (\texttt{1.30.9}) untuk menambal 32 CVE pada Nginx lama. \newline \url{https://github.com/hafidzrizqullahprasetya/uts-p1-535493/commit/e1566393644a4b5be3c12c42f1abfab73aa33042} \\
+\hline
+\texttt{6143455} & \texttt{frontend/nginx.conf} & Menambahkan \texttt{server\_tokens off}, \texttt{proxy\_hide\_header X-Powered-By}, serta delapan header keamanan (\texttt{CSP}, \texttt{X-Frame-Options}, \texttt{X-Content-Type-Options}, \texttt{Referrer-Policy}, \texttt{Permissions-Policy}, \texttt{COOP}, \texttt{CORP}, \texttt{COEP}). \newline \url{https://github.com/hafidzrizqullahprasetya/uts-p1-535493/commit/614345593d577ccb61776f415fe505e8975dbbe0} \\
+\hline
+\end{tabular}
+\end{table}
+
+Isi \texttt{frontend/nginx.conf} setelah perbaikan ditunjukkan pada Listing \ref{lst:nginx-fixed}. Parameter \texttt{always} dipakai supaya header tetap ikut dikirim pada status \texttt{4xx}/\texttt{5xx}, misalnya \texttt{401 Unauthorized} di \texttt{/api/assets}. Karena blok \texttt{location /api/} dan \texttt{location /} tidak mendefinisikan \texttt{add\_header} sendiri, keduanya otomatis mewarisi seluruh header dari blok \texttt{server}.
+
+\begin{lstlisting}[style=nginxstyle,caption={Isi \texttt{frontend/nginx.conf} setelah penambahan header keamanan dan \texttt{server\_tokens off}.},label={lst:nginx-fixed}]
+server {
+    listen 80;
+    server_name localhost;
+    server_tokens off;
+
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
+    add_header Cross-Origin-Embedder-Policy "credentialless" always;
+
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    set $backend_upstream http://backend:8000;
+
+    location /api/ {
+        proxy_pass $backend_upstream;
+        proxy_hide_header X-Powered-By;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location / {
+        root /usr/share/nginx/html;
+        index index.html;
+        try_files $uri $uri/ /index.html;
+    }
+}
+\end{lstlisting}
+
+Container \texttt{frontend} kemudian dibangun ulang dengan \texttt{docker compose up -d --build frontend}. Pengecekan lewat \texttt{curl -sI http://localhost:8080} memperlihatkan \texttt{Server: nginx} tanpa nomor versi dan seluruh header keamanan sudah muncul (Gambar \ref{fig:headers-commits}). Uji login \texttt{POST /api/login}, pengambilan daftar aset \texttt{GET /api/assets}, serta pemuatan halaman di Chrome juga berjalan tanpa error CSP atau COEP di konsol.
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.96\linewidth,keepaspectratio]{images/ss-06-headers-and-commits.png}}
+    \caption{Verifikasi header HTTP setelah build ulang (\texttt{Server: nginx} dan 8 header keamanan aktif) beserta dua commit perbaikan.}
+    \label{fig:headers-commits}
+\end{figure}
+
+\section{Scan Ulang dan Perbandingan Sebelum--Sesudah}
+Pemindaian kedua dijalankan dengan perintah yang sama persis, hanya mengganti nama berkas keluaran menjadi \texttt{zap-sesudah.html}. Hasil di terminal berubah dari \texttt{PASS: 58 / WARN-NEW: 10} menjadi \texttt{PASS: 65 / WARN-NEW: 3} (Gambar \ref{fig:term-after}). Pada laporan HTML, jumlah alert berkurang dari 12 menjadi 3: kategori High dan Low sama-sama menjadi nol (Gambar \ref{fig:sum-after}).
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.96\linewidth,keepaspectratio]{images/ss-04-terminal-zap-sesudah.png}}
+    \caption{Output terminal saat scan kedua (\texttt{zap-sesudah.html}): sisa 3 peringatan dan 65 aturan lulus.}
+    \label{fig:term-after}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \customfbox{\includegraphics[width=0.94\linewidth,keepaspectratio]{images/ss-05-zap-sesudah-summary.png}}
+    \caption{Halaman \textit{Summary of Alerts} pada \texttt{zap-sesudah.html} (High: 0, Medium: 1, Low: 0, Informational: 2).}
+    \label{fig:sum-after}
+\end{figure}
+
+Ringkasan perubahan per tingkat risiko tercantum di Tabel \ref{tab:ringkasan-risiko}, sedangkan rincian tiap alert ada di Tabel \ref{tab:perbandingan-detail}.
+
+\begin{table}[H]
+\centering
+\caption{Perbandingan jumlah jenis alert sebelum dan sesudah perbaikan.}
+\label{tab:ringkasan-risiko}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor[gray]{0.92}
+\textbf{Tingkat Risiko} & \textbf{Sebelum (\texttt{zap-sebelum.html})} & \textbf{Sesudah (\texttt{zap-sesudah.html})} & \textbf{Selisih} \\
+\hline
+High & 1 & 0 & $-1$ \\
+\hline
+Medium & 3 & 1 & $-2$ \\
+\hline
+Low & 6 & 0 & $-6$ \\
+\hline
+Informational & 2 & 2 & $0$ \\
+\hline
+\textbf{Total Jenis Alert} & \textbf{12} & \textbf{3} & \textbf{$-9$ ($-75\%$)} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Perbandingan seluruh alert antara \texttt{zap-sebelum.html} dan \texttt{zap-sesudah.html}.}
+\label{tab:perbandingan-detail}
+\renewcommand{\arraystretch}{1.28}
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{6.2cm}|c|c|c|l|}
+\hline
+\rowcolor[gray]{0.92}
+\textbf{Nama Alert} & \textbf{Risiko} & \textbf{Sebelum} & \textbf{Sesudah} & \textbf{Keterangan} \\
+\hline
+nginx Version with Known Vulnerabilities & High & 1 & 0 & Diperbaiki (\texttt{e156639}, \texttt{6143455}) \\
+\hline
+Content Security Policy (CSP) Header Not Set & Medium & 3 & 0 & Diperbaiki (\texttt{6143455}) \\
+\hline
+Missing Anti-clickjacking Header & Medium & 3 & 0 & Diperbaiki (\texttt{6143455}) \\
+\hline
+Sub Resource Integrity Attribute Missing & Medium & 3 & 3 & Sengaja dibiarkan \\
+\hline
+Cross-Origin-Embedder-Policy Header Missing or Invalid & Low & 3 & 0 & Diperbaiki (\texttt{6143455}) \\
+\hline
+Cross-Origin-Opener-Policy Header Missing or Invalid & Low & 3 & 0 & Diperbaiki (\texttt{6143455}) \\
+\hline
+Cross-Origin-Resource-Policy Header Missing or Invalid & Low & 4 & 0 & Diperbaiki (\texttt{6143455}) \\
+\hline
+Permissions Policy Header Not Set & Low & 4 & 0 & Diperbaiki (\texttt{6143455}) \\
+\hline
+Server Leaks Version Information via ``Server'' Header & Low & 5 & 0 & Diperbaiki (\texttt{6143455}) \\
+\hline
+X-Content-Type-Options Header Missing & Low & 5 & 0 & Diperbaiki (\texttt{6143455}) \\
+\hline
+Modern Web Application & Info & 3 & 3 & Sengaja dibiarkan \\
+\hline
+Storable and Cacheable Content & Info & 5 & Systemic & Sengaja dibiarkan \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Temuan yang Sengaja Dibiarkan Beserta Alasannya}
+Tiga alert yang tersisa di \texttt{zap-sesudah.html} sengaja tidak diubah karena alasan berikut:
+\begin{enumerate}
+    \item \textbf{Sub Resource Integrity Attribute Missing (Medium, 3 instansi):} Alert ini menunjuk tag \texttt{<link>} Google Fonts (\texttt{IBM Plex Sans} dan \texttt{IBM Plex Mono}) pada baris 9 berkas \texttt{frontend/index.html}. Subresource Integrity (SRI) bekerja dengan mencocokkan hash statis isi berkas eksternal \cite{mdn-sri}. Masalahnya, endpoint \texttt{fonts.googleapis.com/css2} merakit respons CSS secara dinamis mengikuti \texttt{User-Agent} browser (Chrome, Safari, dan Firefox menerima aturan \texttt{@font-face} yang berbeda) dan dapat diperbarui Google sewaktu-waktu. Kalau atribut \texttt{integrity} statis dipaksakan, browser lain bisa langsung menolak stylesheet font-nya. Untuk saat ini risikonya dibatasi lewat CSP yang hanya mengizinkan \texttt{fonts.googleapis.com} dan \texttt{fonts.gstatic.com}; kalau nanti ingin menutup alert ini sepenuhnya di produksi, solusinya adalah \textit{self-host} berkas font langsung di bundel frontend (misalnya lewat paket \texttt{@fontsource/ibm-plex-sans}).
+    \item \textbf{Modern Web Application (Informational, 3 instansi):} Ini hanya informasi dari ZAP bahwa halaman memakai arsitektur SPA (Vue 3) sehingga \textit{spider} tradisional tidak mengeksekusi JavaScript untuk memetakan rute klien. Bukan celah keamanan dan tidak perlu diubah di kode aplikasi.
+    \item \textbf{Storable and Cacheable Content (Informational, Systemic):} Aset bundel frontend hasil build Vite (\texttt{/assets/index-*.js} dan \texttt{/assets/index-*.css}) sudah memakai hash pada nama berkasnya, jadi caching di browser justru diinginkan supaya halaman cepat dimuat. Sementara endpoint API \texttt{/api/*} yang membawa data inventaris dan sesi admin sudah membalas \texttt{Cache-Control: no-cache, private} dari Laravel sehingga tidak tersimpan di cache publik.
+\end{enumerate}
+
+\clearpage
+
+\chapter{Kendala dan Solusi}\label{chap:kendala}
+\begin{enumerate}
+    \item \textbf{Mount \texttt{:rslave} pada \texttt{node-exporter} di Docker Desktop macOS:} Menjalankan \texttt{docker compose up -d --build} untuk seluruh layanan sekaligus berhenti pada \texttt{node-exporter} dengan pesan \texttt{path / is mounted on / but it is not a shared or slave mount}, karena VM LinuxKit di Docker Desktop macOS tidak memakai propagasi mount \textit{shared/slave} pada root host. Solusinya adalah menjalankan layanan inti aplikasi saja (\texttt{docker compose up -d db backend frontend}) tanpa mengubah \texttt{compose.yaml} yang sudah bekerja normal di Linux.
+    \item \textbf{Pemilihan nilai COEP supaya Google Fonts tetap termuat:} Pemasangan \texttt{Cross-Origin-Embedder-Policy: require-corp} bisa memblokir aset lintas-origin yang tidak mengirim header CORP. Menggantinya ke \texttt{credentialless} membuat aturan ZAP \texttt{[90004]} lulus (\texttt{PASS}) sementara tampilan font di browser tetap normal \cite{mdn-coep}.
+    \item \textbf{Identitas Git di mesin macOS baru:} Karena repositori baru di-clone di Mac yang belum disetel \texttt{user.name} dan \texttt{user.email}, commit awal sempat tercatat dengan alamat \texttt{.local}. Pengaturan \texttt{git config --global} lalu rebase ulang dilakukan supaya identitas commit kembali konsisten memakai alamat email UGM seperti commit-commit sebelumnya.
+\end{enumerate}
+
+\clearpage
+
+\chapter{Kesimpulan}
+\begin{enumerate}
+    \item OWASP ZAP Baseline Scan berhasil dijalankan terhadap aplikasi UTS \textit{Aset Lab TRPL} pada \texttt{http://host.docker.internal:8080}. Scan awal (\texttt{zap-sebelum.html}) mendeteksi \textbf{12 jenis alert}: 1 High, 3 Medium, 6 Low, dan 2 Informational (\texttt{PASS: 58}, \texttt{WARN-NEW: 10}).
+    \item Dua perbaikan sudah diterapkan dan di-commit di repositori \texttt{uts-p1-535493}: pembaruan base image frontend dari \texttt{nginx:1.27-alpine} ke \texttt{nginx:1.30-alpine} (\texttt{e156639}) serta penambahan \texttt{server\_tokens off}, \texttt{proxy\_hide\_header X-Powered-By}, dan delapan header keamanan HTTP di \texttt{frontend/nginx.conf} (\texttt{6143455}).
+    \item Setelah build ulang, scan kedua (\texttt{zap-sesudah.html}) menurunkan jumlah temuan dari 12 menjadi \textbf{3 jenis alert} (\texttt{PASS: 65}, \texttt{WARN-NEW: 3}): alert High turun 1 $\rightarrow$ 0, Medium turun 3 $\rightarrow$ 1, dan Low turun 6 $\rightarrow$ 0.
+    \item Tiga temuan tersisa (\textit{Sub Resource Integrity Attribute Missing} pada Google Fonts dinamis, \textit{Modern Web Application}, dan \textit{Storable and Cacheable Content}) sengaja dibiarkan dengan alasan teknis masing-masing tanpa mengganggu fungsi login, CRUD aset, maupun peminjaman aset di browser.
+\end{enumerate}
+
+\clearpage
+
+\addcontentsline{toc}{chapter}{Daftar Pustaka}
+\begin{thebibliography}{99}
+\bibitem{zap-baseline}
+ZAP Team, ``ZAP -- Baseline Scan,'' OWASP ZAP Documentation. [Daring]. Tersedia: \url{https://www.zaproxy.org/docs/docker/baseline-scan/}. [Diakses: 26-Des-2026].
+
+\bibitem{owasp-headers}
+OWASP Foundation, ``OWASP Secure Headers Project.'' [Daring]. Tersedia: \url{https://owasp.org/projects/secure-headers-project}. [Diakses: 26-Des-2026].
+
+\bibitem{mdn-csp}
+MDN Web Docs, ``Content Security Policy (CSP) -- HTTP.'' [Daring]. Tersedia: \url{https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP}. [Diakses: 26-Des-2026].
+
+\bibitem{mdn-coep}
+MDN Web Docs, ``Cross-Origin-Embedder-Policy Header.'' [Daring]. Tersedia: \url{https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy}. [Diakses: 26-Des-2026].
+
+\bibitem{mdn-sri}
+MDN Web Docs, ``Subresource Integrity.'' [Daring]. Tersedia: \url{https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity}. [Diakses: 26-Des-2026].
+
+\bibitem{nginx-tokens}
+NGINX Documentation, ``Module ngx\_http\_core\_module -- server\_tokens and add\_header.'' [Daring]. Tersedia: \url{https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens}. [Diakses: 26-Des-2026].
+\end{thebibliography}
+
+\end{document}
